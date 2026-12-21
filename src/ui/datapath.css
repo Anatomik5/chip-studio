@@ -1,0 +1,29 @@
+.dp-layout {display:grid;grid-template-columns: minmax(0, 2fr) minmax(280px,1fr);overflow:auto}
+.dp-layout :is(section,aside) {display:flex;flex-direction:column;gap:14px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.dp-layout aside {border-left:1px solid var(--line)}
+.dp-input {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;background:var(--board-soft);padding:10px;border-radius:8px}
+.dp-input input {width:100%;min-width:0}
+.dp-input small {grid-column:1/-1}
+.dp-layout label {display:grid;gap:5px}
+.dp-layout p,.dp-layout small {color:var(--muted);line-height:1.55}
+.dp-line {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dp-line input {flex:1;min-width:0}
+.dp-chip {display:grid;position:relative;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,46%) 8%;aspect-ratio:600/370;flex:none;container-type:inline-size;background:radial-gradient(#294459 1px, transparent 1px) 0 0/16px 16px,#0b1928;border-radius:14px;place-items:center}
+.dp-chip svg {position:absolute;width:100%;inset:0;pointer-events:none}
+.dp-chip .idle {color:#355065}
+.dp-chip .drop {color:#ffb767}
+.dp-chip .live {color:#50efbb}
+.dp-chip marker path {fill:currentColor}
+.dp-chip [data-trace] {stroke:currentColor;fill:none;stroke-width:2.6;stroke-linejoin:round}
+.dp-chip text,.dp-chip code {font:13px var(--mono);fill:#9ebaca;color:#9ebaca}
+.dp-chip code {position:absolute;bottom:4%;left:5%;width:24%;text-align:right;font-size:2.25cqw}
+.arch .dp-chip button {position:relative;width:75%;height:47%;display:grid;justify-items:center;align-content:center;gap:4px;background:#11263b;border:1px solid #405a74;color:#b5cbe0;border-radius:1.5cqw;font-size:2.35cqw;padding:0}
+.dp-chip button:nth-of-type(-n+3){top:2.9%}
+.dp-chip button b {font:600 2.45cqw var(--mono)}
+.arch .dp-chip button[data-on=true] {background:#0b3539;border-color:#42cea6;color:#85ffdc;box-shadow:0 0 20px #21f3af15}
+.arch .dp-chip button:is(:hover,[aria-pressed=true]) {outline:2px solid #ffce87;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+ .dp-chip [data-trace].live {stroke-dasharray:8 4;animation:dpFlow .65s linear infinite}
+}
+@keyframes dpFlow {to {stroke-dashoffset:-12}}
+@media(max-width:850px){.dp-layout {display:block}.dp-layout aside {border:0;border-top:1px solid var(--line)}}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-standalone/
+*.tsbuildinfo
+.env
+.env.local
+.env.*
+!.env.example
+dist-electron/
+release-app/
+__pycache__/
+
+*.log
+release/
+.DS_Store

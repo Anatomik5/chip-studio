@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo", "target": "ES2022", "lib": ["ES2023", "DOM"], "types": ["node", "vite/client"], "module": "ESNext", "skipLibCheck": true, "moduleResolution": "Bundler", "moduleDetection": "force", "noEmit": true, "strict": true },
+  "include": ["vite.config.ts", "vite.standalone.config.ts", "vitest.config.ts", "vitest.eval.config.ts", "electron", "tests", "src/engine", "src/agent", "src/types", "src/library", "src/vite-env.d.ts"]
+}

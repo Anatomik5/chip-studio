@@ -1,0 +1,20 @@
+test Counts up
+reset=1
+clock
+reset=0 enable=1
+clock 3
+expect count=3
+
+test Holds when disabled
+enable=1
+clock 2
+enable=0
+clock 5
+expect count=2
+
+test Wraps after 15
+enable=1
+clock 15
+expect count=15 last=1
+clock
+expect count=0 last=0

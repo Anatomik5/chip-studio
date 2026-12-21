@@ -1,0 +1,19 @@
+test Counts with a carry
+run=1
+clock 12
+expect ones=2 tens=1
+expect ones_display=0b1011011 tens_display=0b0000110
+
+test Pauses
+run=1
+clock 5
+run=0
+clock 20
+expect ones=5 tens=0
+
+test Reset
+run=1
+clock 37
+reset=1
+clock
+expect ones=0 tens=0

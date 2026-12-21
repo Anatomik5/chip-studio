@@ -1,0 +1,23 @@
+.stage .dock:has(.cpu-debug):not(.expanded) { height: clamp(235px, 34vh, 360px); max-height: 55%; }
+.stage .dock > .segmented { flex-wrap: wrap; }
+.cpu-debug, .cpu-data { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.cpu-debug { border-top: 1px solid var(--line); }
+.cpu-debug button { font-size: 12px; padding: 4px 8px; white-space: nowrap; }
+.cpu-controls, .cpu-data > div { display: flex; gap: 5px; align-items: center; padding: 5px 10px; background: var(--paper); overflow-x: auto; flex: none; }
+.cpu-controls strong { color: var(--link); font: 600 13px var(--mono); white-space: nowrap; }
+.cpu-controls span { font-size: 12px; color: var(--muted); margin-left: 5px; line-height: 1.2; min-width: 115px; }
+.cpu-columns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 0; flex: 1; }
+.cpu-list { position: relative; overflow: auto; border-right: 1px solid var(--line); }
+.cpu-list button { width: 100%; display: grid; grid-template-columns: 19px 54px 74px auto; text-align: left; align-items: center; font: 12px var(--mono); background: transparent; border: 0; border-radius: 0; min-width: max-content; }
+.cpu-list i { color: var(--muted); font-style: normal; font-size: 15px; }
+.cpu-list button[aria-pressed=true] i { color: var(--bad); }
+.cpu-list small { color: var(--muted); font-size: 11px; }
+.cpu-list button[aria-current=step] { box-shadow: inset 3px 0 var(--copper); background: var(--copper-soft); color: var(--copper-ink); }
+.cpu-data > div { background: var(--surface); }
+.cpu-data button[aria-pressed=true] { color: var(--link); background: var(--board-soft); border-color: var(--link); }
+.cpu-data button:last-child { margin-left: auto; }
+.cpu-data dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(170px,100%),1fr)); align-content: start; gap: 4px; padding: 0 8px 8px; overflow: auto; }
+.cpu-data dl div { background: var(--paper); border-radius: 5px; padding: 6px 8px; display: flex; justify-content: space-between; gap: 4px; font: 12px var(--mono); }
+.cpu-data dd { font-weight: 600; }
+.cpu-data [data-changed=true] { color: var(--link); box-shadow: inset 3px 0 var(--link); }
+.cpu-data dl [data-changed=true] { background: var(--board-soft); }

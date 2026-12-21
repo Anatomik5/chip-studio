@@ -1,0 +1,26 @@
+.start .paths { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+.paths .tiny-intro, .design-intro { min-height: 238px; padding: 22px; border-radius: 12px; }
+.paths .tiny-intro > div:first-child { max-width: 100%; }
+.paths .hero-chip { inset: -14% -12% 20% 44%; opacity: .46; }
+.paths .tiny-intro p { max-width: 31ch; text-shadow: 0 1px 3px #000; }
+.design-intro { display:flex; flex-direction:column; justify-content:center; border: 1px solid var(--line); background: var(--surface); }
+.design-intro small, .project-flow small { font:600 12px var(--mono); color:var(--link); letter-spacing:1px; }
+.design-intro h1 { font-size:27px; margin:6px 0; }
+.design-intro p { color:var(--muted); margin:0 0 16px; }
+.start .paths + .project-entry { margin-top:14px; }
+.app .mode-tabs button { white-space:nowrap; }
+.app .mode-tabs [data-testid=project-flow] { color:var(--link); border-right:1px solid var(--line); border-radius:0; }
+.project-flow { width:min(540px,94vw); max-height:92vh; padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); }
+.project-flow::backdrop { background:#02130ebd; }
+.project-flow header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.project-flow h2 { font-size:20px; margin:4px 0; overflow-wrap:anywhere; }
+.project-flow h3 { margin:16px 0 4px; font-size:13px; color:var(--link); }
+.project-flow > button { display:flex; align-items:center; width:100%; border:0; border-bottom:1px solid var(--line); border-radius:0; text-align:left; gap:8px; padding:10px 6px; }
+.project-flow > button span { margin-left:auto; color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.project-flow > button i { color:var(--link); font-style:normal; }
+.project-flow p { font-size:13px; margin:8px 0; color:var(--muted); }
+@media (max-width: 1110px) {
+  .start .paths { grid-template-columns:1fr; }
+  .app .stepper { overflow-x:auto; }
+  .app .stepper .mode-tabs button { padding-inline:6px; }
+}

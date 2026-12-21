@@ -1,0 +1,13 @@
+test Fibonacci gives 55
+clock 80
+expect out=55 halted=1
+
+test Stores the sequence in memory
+clock 80
+expect u_data.ram[0]=0 u_data.ram[1]=1 u_data.ram[5]=5 u_data.ram[9]=34
+
+test Reset starts again
+clock 20
+reset=1
+clock
+expect pc=0 out=0

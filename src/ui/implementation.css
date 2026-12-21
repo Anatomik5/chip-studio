@@ -1,0 +1,38 @@
+.hdl-tool > .primary { margin-block: 8px; }
+.pin-editor, .pin-export { background: var(--paper); border: 1px solid var(--line); padding: 10px 12px; margin-block: 8px; border-radius: 8px; overflow-wrap: anywhere; }
+.pin-editor summary { color: var(--link); font-weight: 600; cursor: pointer; }
+.pin-editor .row { flex-wrap: wrap; margin-block: 8px; }
+.pin-editor input { max-width: 220px; }
+.pin-editor textarea { width: 100%; resize: vertical; font: 13px/1.5 var(--mono); color: var(--ink); background: var(--surface); padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+.implementation { width: min(1120px,94vw); max-height: 90vh; padding: 0 24px 24px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.implementation::backdrop { background: #04150db3; }
+.implementation header { position: sticky; top: 0; z-index: 1; background: var(--surface); display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+.implementation h2 { margin: 0; font-size: 19px; }
+.implementation h3 { margin: 12px 0; font-size: 16px; }
+.implementation p { color: var(--muted); }
+.impl-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+.impl-columns section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px 16px; }
+.implementation :is(input,select) { width: 100%; margin-bottom: 8px; }
+.implementation code { display: block; overflow-wrap: anywhere; white-space: normal; font-size: 12px; }
+.impl-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.impl-tabs [aria-pressed=true] { background: var(--board); color: white; }
+.impl-network { display: grid; align-items: center; grid-template-columns: 1fr 26% 1fr; gap: 22px; min-height: 260px; margin: 10px 0; }
+.impl-network > * { grid-row: 1; text-align: center; min-width: 0; }
+.impl-network > div { max-height: 38vh; overflow: auto; }
+.impl-network button { width: 100%; display: block; margin-top: 6px; font-family: var(--mono); overflow: hidden; }
+.impl-network small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+.impl-network b { grid-column: 2; background: var(--board); color: white; padding: 12px 4px; border-radius: 8px; position: relative; overflow-wrap: anywhere; }
+.impl-network b::before,.impl-network b::after { content: '→'; position: absolute; top: 30%; color: var(--link); }
+.impl-network b::before { left: -18px; }
+.impl-network b::after { right: -18px; }
+.impl-network:has(div:first-child:not(:has(button))) b::before,.impl-network:has(div:nth-child(2):not(:has(button))) b::after { display: none; }
+.impl-die { width: 100%; display: block; border-radius: 8px; background: #0a191b; padding: 10px; margin-bottom: 10px; }
+.impl-die rect[rx] { cursor: pointer; }
+.impl-die rect[rx]:hover { stroke: white; }
+.impl-clock { background: var(--surface); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.impl-clock b { font-size: 17px; }
+.impl-resource { display: grid; align-items: center; gap: 8px; grid-template-columns: 110px 1fr 84px; text-align: right; }
+.impl-resource progress { width: 100%; accent-color: var(--board); }
+.impl-steps { overflow: auto; max-height: 34vh; }
+.impl-steps button { display: block; text-align: left; width: 100%; margin-bottom: 4px; white-space: normal; }
+.impl-steps span { color: var(--copper-ink); }

@@ -1,0 +1,9 @@
+# instruction 0x2r stores the accumulator in register r, 0x1? adds a register to it
+test Counts instructions
+clock 4
+expect pc=4
+
+test Reset clears the program counter
+clock 4
+reset=1
+expect pc=0

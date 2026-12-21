@@ -1,0 +1,11 @@
+.micro-board {display:grid;gap:12px;min-width:0}
+.micro-state {display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;background:#0b1928;border-radius:12px;padding:18px;color:#acc4dd}
+.micro-state div {display:grid;gap:6px}
+.micro-state b {font:600 16px var(--mono);color:#85ffdc}
+.micro-row,.micro-pins {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.micro-row {border:1px solid var(--line);border-radius:8px;padding:10px;font:14px var(--mono)}
+.micro-row[data-active=true] {border-color:var(--link);background:var(--board-soft)}
+.micro-pins {margin-left:auto}
+.arch .micro-pins button[aria-pressed=true] {background:#0b5b4c;color:white}
+.micro-row select {min-width:48px}
+.micro-board small {color:var(--muted);line-height:1.55}

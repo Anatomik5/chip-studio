@@ -1,0 +1,11 @@
+test Full cycle
+reset=1
+clock
+reset=0
+expect red=1 yellow=0 green=0
+clock 5
+expect red=0 yellow=0 green=1
+clock 4
+expect red=0 yellow=1 green=0
+clock 2
+expect red=1 yellow=0 green=0

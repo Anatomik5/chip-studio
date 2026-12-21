@@ -1,0 +1,22 @@
+.rv-path {background:#081d19;color:#c9e6da;border:1px solid #264a40;border-radius:10px;padding:12px;font:13px var(--mono);display:grid;gap:7px}
+.rv-path>div:first-child {display:flex;justify-content:space-between;color:#8ee9be}
+.rv-path svg {width:100%;display:block}
+.rv-path rect {fill:#112d27;stroke:#37564c}
+.rv-path text {text-anchor:middle;fill:#9ebbad;font:15px var(--mono)}
+.rv-path [data-on=true] rect {stroke:#5befb6;fill:#144638}
+.rv-path [data-on=true] text {fill:#defaf0}
+.rv-path .rv-value {font-weight:600}
+.rv-path [data-wait=true] rect {stroke:#ffb669;fill:#544029}
+.rv-path path {stroke:#28463e;fill:none;stroke-width:2}
+.rv-path path[data-on=true] {stroke:#62edb1;stroke-dasharray:5 3;animation:rv-signal .7s linear infinite}
+.rv-path .rv-detail {color:#ffbf7c}
+@keyframes rv-signal {to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.rv-path path[data-on=true]{animation:none}}
+@media(min-width:881px) and (max-height:800px){
+  .lab-readings:has(.rv-path) {gap:7px;padding-block:12px}
+  .lab-readings:has(.rv-path) .lab-board {padding:10px 14px}
+  .lab-readings:has(.rv-path) .lab-lights {margin:5px 0 8px}
+  .lab-readings:has(.rv-path) .lab-meter {margin:7px 0 4px}
+  .rv-path {padding:10px;gap:4px}
+  .rv-path svg {max-height:175px}
+}

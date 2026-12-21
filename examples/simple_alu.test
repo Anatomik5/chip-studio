@@ -1,0 +1,11 @@
+test Addition
+a=5 b=3 op=0
+expect result=8 zero=0
+
+test Overflow wraps and sets zero
+a=15 b=1 op=0
+expect result=0 zero=1
+
+test XOR
+a=0b1100 b=0b1010 op=1
+expect result=0b0110

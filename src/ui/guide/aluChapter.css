@@ -1,0 +1,30 @@
+dialog.alu-course { width:min(940px,96vw); max-height:94vh; padding:0; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+.alu-course::backdrop { background:#02130ecc; }
+.alu-course header,.alu-course nav { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+.alu-course h2 { margin:0; font-size:19px; }
+.alu-course nav { padding:8px 14px; background:var(--paper); }
+.alu-course nav button { flex:auto; background:transparent; border-color:transparent; }
+.alu-course nav [aria-current=step],.alu-course tr[data-pass=true],.alu-task { color:var(--link); background:var(--board-soft); }
+.alu-columns { display:grid; grid-template-columns:1fr 1fr; }
+.alu-columns section { display:flex; flex-direction:column; gap:12px; padding:20px; line-height:1.45; min-width:0; }
+.alu-columns section + section { border-left:1px solid var(--line); }
+.alu-columns p { font-size:14px; color:var(--muted); }
+.alu-columns table { border-collapse:collapse; text-align:center; font:14px var(--mono); }
+.alu-columns :is(td,th) { padding:6px; border-bottom:1px solid var(--line); }
+.alu-columns tr[data-pass=false] { color:var(--bad); background:var(--bad-soft); }
+.alu-columns summary { color:var(--link); cursor:pointer; }
+.alu-gates,.alu-trace { display:grid; gap:10px; background:radial-gradient(#22463a 1px,transparent 1px) 0 0/14px 14px,#081f19; color:#bdf5e4; border-radius:10px; padding:16px; font:14px var(--mono); }
+.alu-gates label { display:grid; grid-template-columns:5ch 5ch 90px 4ch; align-items:center; gap:8px; justify-content:center; }
+.alu-gates b,.alu-trace strong { color:#ffbb6c; }
+.alu-gates select { color:var(--ink); background:var(--surface); }
+.alu-cells { display:grid; gap:6px; grid-template-columns:repeat(4,1fr); }
+.alu-cells > div { background:#10372e; border:1px solid #347963; display:grid; gap:6px; text-align:center; padding:8px 0; border-radius:6px; }
+.alu-cells b { color:#85a39a; }
+.alu-cells [data-on="1"] { color:#79ffbd; text-shadow:0 0 9px #74ffaf; }
+.alu-trace output { font:600 22px var(--mono); }
+.alu-flag { display:grid; grid-template-columns:55px 1fr; gap:12px; align-items:center; font-size:14px; }
+.alu-flag code { text-align:center; border-radius:6px; background:var(--paper); padding:7px; }
+.alu-flag [data-on="1"] { color:#98ffce; background:#10372e; }
+.alu-task { display:grid; gap:10px; padding:14px; border-radius:10px; }
+.alu-task button { white-space:normal; }
+@media(max-width:760px){.alu-columns { grid-template-columns:100%; }.alu-columns section { padding:12px; }}

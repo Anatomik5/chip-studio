@@ -1,0 +1,18 @@
+dialog.practice { padding:0; width:min(940px,94vw); height:min(730px,92vh); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+.practice::backdrop { background:#02130ecc; }
+.practice[open] { display:flex; flex-direction:column; }
+.practice header { padding:12px 20px; display:flex; align-items:center; gap:18px; border-bottom:1px solid var(--line); }
+.practice h2 { margin:0 auto 0 0; font-size:19px; }
+.practice-body { display:grid; grid-template-columns:260px minmax(0,1fr); min-height:0; flex:1; }
+.practice aside,.practice section { overflow:auto; padding:16px; }
+.practice aside { background:var(--paper); }
+.practice aside button { display:block; width:100%; text-align:left; background:none; padding:10px; border-color:transparent; }
+.practice aside button[aria-current],.practice aside button:hover { color:var(--link); background:var(--board-soft); }
+.practice section { padding:24px; line-height:1.55; }
+.practice section > * { margin-bottom:12px; }
+.practice section :is(small,strong,summary) { color:var(--link); cursor:default; }
+.practice section summary { cursor:pointer; }
+.practice pre { background:#09251e; color:#bdf5e4; border-radius:8px; padding:14px 18px; font:14px/1.5 var(--mono); overflow:auto; }
+.practice form label { display:block; margin-bottom:8px; font-weight:600; }
+.practice input { width:125px; }
+@media(max-width:750px){.practice-body { grid-template-columns:100%; grid-template-rows:110px 1fr; }.practice aside { padding:4px; }.practice section { padding:14px; }}

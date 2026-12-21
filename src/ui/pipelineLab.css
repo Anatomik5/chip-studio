@@ -1,0 +1,31 @@
+.pl-policy {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl-policy button {text-align:left;padding:8px}
+.pl-policy small {display:block}
+.pl-set {display:inline-flex;align-items:center;gap:6px}
+.pl-set code {padding:4px 9px;border-radius:5px;background:var(--board-soft)}
+.pl-set [data-chosen=true] {background:#0b5548;color:#adffe7}
+.pl-cache {display:grid;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.pl-cache label {white-space:nowrap}
+.pl-view {display:flex;flex-direction:column;gap:12px;padding:18px;overflow:auto}
+.pl-view>* {flex:none}
+.pl-modes,.pl-nav {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pl-modes button {flex:1;display:grid;gap:5px;text-align:left;padding:10px}
+.pl-modes strong {padding:10px}
+.pl-nav input {flex:1;min-width:100px}
+.pl-scroll {overflow:auto;border-radius:10px;background:#0b1928}
+.pl-table {min-width:765px;padding:6px;color:#c3d6e6}
+.pl-head,.arch .pl-table button {display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));align-items:stretch;width:100%;padding:0;text-align:left;gap:2px}
+.pl-head span {padding:7px;font-size:12px}
+.pl-head b {display:block;color:#89ffda;font:600 14px var(--mono)}
+.arch .pl-table button {background:transparent;color:inherit;border:1px solid transparent;font:12px var(--mono);margin:1px 0}
+.pl-table button>* {padding:7px;overflow-wrap:anywhere}
+.arch .pl-table button:is(:hover,[aria-pressed=true]) {color:white;background:#193953;border-color:#76bfe9}
+.pl-table [data-event=wait] {color:#ffd697;background:#483524}
+.pl-table [data-event=drop] {color:#ffadb4;text-decoration:line-through}
+.pl-table [data-event=pass] {color:#8cffd2;background:#10473f}
+.pl-info {display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;background:var(--board-soft);padding:12px;border-radius:8px}
+.pl-info span,.pl-view small {color:var(--muted);line-height:1.5}
+.bp {display:grid;gap:9px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.bp-bit,.bp-event {padding:4px 8px;border-radius:6px;background:var(--board-soft)}
+.bp-bit[data-active=true] {background:#0b5548;color:#adffe7}
+.bp-event[data-miss=true] {background:#483524;color:#ffda99}

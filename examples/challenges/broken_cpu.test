@@ -1,0 +1,18 @@
+test Loads constants
+reset=1
+clock
+reset=0
+clock 3
+expect u_regs.regs[0]=5 u_regs.regs[1]=0 u_regs.regs[2]=1 pc=3
+
+test Loops while r0 is not zero
+clock 6
+expect pc=3 u_regs.regs[0]=4 u_regs.regs[1]=5
+
+test Computes 5+4+3+2+1
+clock 25
+expect out=15 halted=1
+
+test Stays halted
+clock 30
+expect pc=7 halted=1

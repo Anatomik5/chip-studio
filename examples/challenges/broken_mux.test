@@ -1,0 +1,13 @@
+test Selects every input
+a=1 b=2 c=3
+sel=0
+expect y=1
+sel=1
+expect y=2
+sel=2
+expect y=3
+
+test Outputs zero for sel=3
+a=1 b=2 c=3 sel=2
+sel=3
+expect y=0

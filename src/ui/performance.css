@@ -1,0 +1,23 @@
+.perf {display:flex;flex-direction:column;gap:12px;padding:16px 20px;overflow:auto}
+.perf>* {flex:none}
+.perf-controls,.perf-summary,.perf-key {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.perf-controls label:first-child {margin-right:auto}
+.perf-summary {background:#0b1928;color:#daecff;padding:14px;border-radius:10px}
+.perf-summary strong {color:#81ffdc;font:600 16px var(--mono)}
+.perf-summary>span {margin-left:auto;font-size:13px}
+.perf-key {font-size:13px}
+.perf-key i {display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.perf-scroll {overflow:auto}
+.perf table {border-collapse:collapse;font:13px var(--mono);width:100%;text-align:right}
+.perf th {font:600 13px var(--sans,sans-serif);color:var(--muted)}
+.perf :is(th,td) {white-space:nowrap;padding:6px 9px;border-bottom:1px solid var(--line)}
+.perf :is(th,td):is(:first-child,:nth-child(3)) {text-align:left}
+.perf tr[data-active=true],.perf tbody tr:hover {background:var(--board-soft)}
+.perf tbody tr {cursor:pointer}
+.arch .perf td button {padding:0;border:none;background:transparent;font-size:13px}
+.perf-bar {display:flex;min-width:190px;height:13px;border-radius:4px;overflow:hidden;background:var(--line)}
+.perf td:nth-child(3) {width:35%}
+.perf td[data-ok=true] {color:var(--link)}
+.perf td[data-ok=false] {color:var(--bad)}
+.perf small,.perf details {color:var(--muted);line-height:1.55}
+.perf details pre {white-space:pre-wrap}

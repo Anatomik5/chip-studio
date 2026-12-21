@@ -1,0 +1,59 @@
+.app .stepper ol { min-width: 0; }
+.app .mode-tabs { display: flex; padding: 3px; border-radius: 8px; background: var(--paper); margin-left: auto; }
+.app .mode-tabs button { font: 600 12px var(--sans); background: transparent; padding: 5px 10px; }
+.app .mode-tabs button[aria-pressed=true] { background: var(--board); color: white; }
+.app .title { min-width: 80px; }
+.app .top > button, .app .top > .help { flex-shrink: 0; }
+.app .top > .notice { max-width: 18vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app.ide {
+  display: grid;
+  grid-template: 'top top top' 46px 'steps steps steps' 40px 'tree work tutor' minmax(0,1fr) 'tree output tutor' var(--output) 'bottom bottom bottom' 34px / var(--explorer) minmax(0,1fr) 320px;
+}
+.app.ide.no-tutor { grid-template-columns: var(--explorer) minmax(0,1fr) 0; }
+.ide .stepper { padding-inline: 8px; }
+.ide .stepper li { flex: none; }
+.ide .stepper i, .ide .stepper li::after { display: none; }
+.ide .stepper li button { padding: 10px 14px; border-radius: 0; color: var(--muted); font-size: 13px; }
+.ide .stepper .current button { color: var(--link); box-shadow: inset 0 -3px var(--link); background: var(--board-soft); }
+.ide .stepper .failing button { color: var(--bad); }
+.ide .step-code .split { position: relative; grid-template-columns: minmax(0,var(--editor)) minmax(0,1fr); }
+.ide .file-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
+.ide .file-tabs button { white-space: nowrap; }
+.ide .file-bar { max-height: 38%; overflow-y: auto; }
+.ide .problem-box { max-height: 26%; }
+.ide-tree, .ide-output { position: relative; min-width: 0; min-height: 0; background: var(--surface); }
+.ide-tree { grid-area: tree; border-right: 1px solid var(--line); background: var(--paper); }
+.ide-tree > div:last-child { padding: 10px; overflow: auto; height: 100%; }
+.ide-tree h3 { font: 600 14px var(--sans); display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; }
+.ide-tree input { width: 100%; font-size: 13px; padding: 6px; }
+.ide-tree summary { margin: 16px 0 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.ide-tree button, .ide-status button, .ide-output button { background: transparent; border: 0; padding: 5px 8px; font-size: 12px; }
+.ide-tree details button { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font-family: var(--mono); }
+.ide-tree i { display: inline-block; width: 20px; color: var(--link); font-style: normal; font-weight: 600; }
+.ide-tree button[aria-pressed=true], .ide-output button[aria-pressed=true], .ide-status button[aria-pressed=true] { color: var(--link); background: var(--board-soft); }
+.ide-status, .ide-output > div:nth-child(2) { display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--line); padding-inline: 10px; }
+.ide-status { grid-area: bottom; background: var(--surface); font: 12px var(--mono); }
+.ide-status button:last-child { color: var(--link); font-weight: 600; }
+.ide-output { grid-area: output; display: flex; flex-direction: column; }
+.ide-output > div:nth-child(2) { padding-block: 4px; }
+.ide-output pre, .ide-diagnostics { overflow: auto; margin: 0; padding: 8px 14px; font: 12px/1.6 var(--mono); }
+.ide-output pre { flex: 1; background: #101c1b; color: #c5eee0; }
+.build-tools { display: flex; align-items: center; gap: 8px; padding: 3px 10px 6px; font-size: 12px; overflow-x: auto; white-space: nowrap; flex: none; }
+.build-tools :is(input, select) { font-size: 12px; padding: 4px 6px; }
+.build-tools input { width: clamp(94px, 13vw, 210px); }
+.build-tools [data-stage] { color: var(--link); }
+.build-tools .build-failed { color: var(--bad); }
+.build-tools button[aria-pressed=true] { background: var(--board-soft); color: var(--link); }
+.ide-diagnostics button { display: block; text-align: left; font: inherit; }
+.ide-diagnostics [data-kind=error] { color: var(--bad); }
+.ide-handle { position: absolute; z-index: 8; right: -3px; top: 0; width: 7px; height: 100%; cursor: col-resize; touch-action: none; }
+.ide .split > .ide-handle { left: calc(var(--editor) - 3px); border-left: 1px solid var(--line); }
+.ide-output .ide-handle { width: 100%; height: 7px; right: 0; top: -3px; cursor: row-resize; }
+.ide-handle:is(:hover,:focus-visible,:active) { background: var(--link); opacity: .7; }
+@media (max-width: 1300px) {
+  .app.ide:not(.no-tutor) { grid-template-columns: var(--explorer) minmax(0,1fr) 0; }
+  .app.ide:not(.no-tutor) .tutor { grid-area: work; justify-self: end; width: 320px; z-index: 15; box-shadow: -8px 0 24px #0002; }
+  .app .top { gap: 5px; padding-inline: 8px; }
+  .app .top .title { max-width: 18vw; }
+  .app .stepper li button { padding-inline: 5px; }
+}

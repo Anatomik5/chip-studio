@@ -1,0 +1,14 @@
+.control-course textarea { width:100%; min-height:152px; font:14px/1.45 var(--mono); resize:vertical; }
+.ctrl-list { display:grid; }
+.ctrl-list code { padding:5px 10px; }
+.ctrl-list [aria-current=step] { background:var(--copper-soft); box-shadow:inset 3px 0 var(--copper); }
+.ctrl-phases,.ctrl-checks,.ctrl-word { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+.ctrl-checks button,.ctrl-phases b { flex:auto; font-size:13px; padding:7px; text-align:center; }
+.ctrl-phases b { background:var(--paper); color:var(--muted); border-radius:6px; }
+.ctrl-phases [data-active=true],.ctrl-checks [data-pass=true] { color:var(--link); background:var(--board-soft); }
+.ctrl-checks [aria-pressed=true] { outline:2px solid var(--link); }
+.ctrl-checks [data-pass=false],.control-course [role=alert] { color:var(--bad); background:var(--bad-soft); }
+.ctrl-word b { background:#174238; padding:6px 10px; border-radius:5px; font:600 16px var(--mono); letter-spacing:2px; }
+.ctrl-word b:nth-child(3) { color:#ffbb6c; }
+.control-course input[type=range] { width:100%; }
+.control-course .row { flex-wrap:wrap; }

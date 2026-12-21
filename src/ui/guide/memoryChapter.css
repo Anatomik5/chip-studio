@@ -1,0 +1,10 @@
+.memory-course header h2 { margin-right:auto; }
+.mem-bank { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.mem-bank > :is(button,div) { display:grid; gap:4px; background:#10372e; color:#bdf5e4; border:1px solid #347963; border-radius:6px; padding:8px; text-align:center; }
+.mem-bank > button[aria-pressed=true],.mem-bank > [data-changed=true],.mem-bank > button:hover:not(:disabled) { background:#275645; color:#ffcb86; border-color:#ffcb86; }
+.mem-bank b { font:600 19px var(--mono); }
+.mem-inputs { display:flex; flex-wrap:wrap; gap:12px; align-items:center; font:14px var(--mono); }
+.mem-inputs [aria-pressed=true] { color:var(--link); background:var(--board-soft); border-color:var(--link); }
+.mem-code > div { display:grid; grid-template-columns:16px 1fr 1fr 1.5fr 15px; align-items:center; padding:6px; gap:5px; border-radius:6px; }
+.mem-code select { min-width:0; }
+.mem-code [data-next=true] { background:var(--copper-soft); box-shadow:inset 3px 0 var(--copper); }

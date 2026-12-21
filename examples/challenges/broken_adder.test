@@ -1,0 +1,7 @@
+test Small numbers
+a=2 b=3
+expect sum=5
+
+test Carry is not lost
+a=15 b=1
+expect sum=16
