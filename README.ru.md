@@ -47,3 +47,7 @@ npm run dev
 Команда `npm run dev:web` запускает браузерную версию. Команда `npm run build:standalone` создаёт файл `release/chip-studio.html`.
 
 [Архитектура проекта](docs/ARCHITECTURE.md) · [Подробное руководство на английском](docs/GUIDE.md) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
+
+## Участники проекта
+
+Спасибо [Анкиту Порвалу (@AnkitPorwal04)](https://github.com/AnkitPorwal04) за первый внешний вклад в Chip Studio! В [PR №5](https://github.com/Anatomik5/chip-studio/pull/5) он показал, как меняются регистры за три такта [программы Фибоначчи](docs/GUIDE.md#follow-three-fibonacci-register-writes), и добавил тест, который сверяет пример с симулятором.

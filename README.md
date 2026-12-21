@@ -54,3 +54,9 @@ Use `npm run dev:web` for the browser UI, `npm run check` for local release chec
 [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/Anatomik5/chip-studio/discussions) · [Report a bug](https://github.com/Anatomik5/chip-studio/issues/new/choose) · [Citation](CITATION.cff)
 
 Chip Studio is [MIT licensed](LICENSE). Dependencies retain their own licenses. Review [desktop redistribution notes](docs/GUIDE.md#check-a-design-with-two-independent-tools) before packaging installers.
+
+## Contributors
+
+Thank you to [Ankit Porwal (@AnkitPorwal04)](https://github.com/AnkitPorwal04), our first external contributor, for the [step-by-step Fibonacci trace](docs/GUIDE.md#follow-three-fibonacci-register-writes) and the regression test that checks it against the simulator in [PR #5](https://github.com/Anatomik5/chip-studio/pull/5).
+
+[All contributors](https://github.com/Anatomik5/chip-studio/graphs/contributors) · [How to contribute](CONTRIBUTING.md)
