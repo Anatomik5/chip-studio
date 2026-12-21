@@ -5,6 +5,7 @@ const b=await chromium.launch({channel:process.env.CHIP_BROWSER??(process.platfo
 const base=process.argv[2]||'https://anatomik5.github.io/chip-studio/'
 try{
  const p=await b.newPage(),errors=[]
+ p.on('request',req=>{if(new URL(req.url()).port==='11434') errors.push('Unexpected model request')})
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  for(const path of ['', 'de/', 'ru/', ...labs.map(([s])=>'learn/'+s+'/')]){

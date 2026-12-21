@@ -60,8 +60,8 @@ export function useTutor(studio: Studio, lang: Lang) {
   }, [backend, accept])
   // Ollama starts together with the app unless that is switched off.
   useEffect(() => {
-    // A standalone HTML file has an opaque origin. Probe localhost only on request.
-    if (!window.chipStudio && location.protocol === 'file:') {
+    // Browser sessions must never probe local services automatically.
+    if (!window.chipStudio) {
       accept({ running: false, installed: false, models: [] })
       return
     }
