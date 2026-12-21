@@ -1,45 +1,46 @@
-<p align="center"><img src="docs/images/mark.svg" width="82" alt=""></p>
+<p align="center"><img src="docs/images/mark.svg" width="64" alt=""></p>
 <h1 align="center">Chip Studio</h1>
-<p align="center"><strong>Build a processor, run a program and watch each instruction move through the chip.</strong></p>
-<p align="center">
-  <a href="https://github.com/Anatomik5/chip-studio/releases/download/v0.3.0-beta.1/chip-studio.html"><img alt="Download offline app" src="https://img.shields.io/badge/Download-offline_HTML-56d6a5?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-e8b765?style=for-the-badge"></a>
-</p>
-<p align="center"><a href="README.ru.md">По-русски</a> · <a href="#first-minute">First minute</a> · <a href="docs/GUIDE.md">Handbook</a> · <a href="examples">Examples</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+<p align="center"><strong>Build a CPU. Watch it run.</strong></p>
+<p align="center">A visual CPU simulator and RISC-V simulator for learning computer architecture.<br>Design your own processor, trace C and assembly, and inspect live Verilog circuits.</p>
+<p align="center"><a href="https://anatomik5.github.io/chip-studio/app/?lang=en"><img alt="Launch simulator in browser" src="https://img.shields.io/badge/Launch_in_browser-74e8bc?style=for-the-badge"></a> <a href="https://github.com/Anatomik5/chip-studio/releases/download/v0.3.0-beta.1/chip-studio.html"><img alt="Download offline HTML" src="https://img.shields.io/badge/Download_offline-283a47?style=for-the-badge"></a></p>
+<p align="center"><a href="README.ru.md">По-русски</a> · <a href="https://anatomik5.github.io/chip-studio/de/">Deutsch</a> · <a href="docs/GETTING_STARTED.md">First steps</a> · <a href="docs/GUIDE.md">Handbook</a> · <a href="docs/TEACHERS.md">For teachers</a> · <a href="LICENSE">MIT</a></p>
 
-![Chip Studio showing the simulated RISC-V processor in the 3D chip view](docs/images/chip.png)
+[![18-second walkthrough from a logic gate to C, RV32I and a 3D chip](docs/images/tour.gif)](https://anatomik5.github.io/chip-studio/app/?lang=en)
 
-**What happens between a line of C and a change on an output pin?** Chip Studio is an interactive computer architecture lab for students, teachers and hardware tinkerers. Start with two switches and a lamp, trace a program through a RISC-V core, or design an instruction of your own.
+## Your first minute
 
-## First minute
+[Open the lab](https://anatomik5.github.io/chip-studio/app/?lang=en) on a desktop browser. Flip both switches and watch the lamp turn on. Choose **Run your first CPU**, then press **One step** twice. The output goes from 5 to 9. **Can you predict the next value?**
 
-1. **[Download chip-studio.html](https://github.com/Anatomik5/chip-studio/releases/download/v0.3.0-beta.1/chip-studio.html)** and double-click the saved file in a desktop browser. No installation, account, internet connection or AI model needed after download. Choose English at the top right if the app opens in Russian.
-2. Flip both switches. The lamp lights up when both inputs are high. Choose **Run your first CPU**.
-3. Press **One step** twice. The sum goes from **5** to **9** as the CPU adds 4. Predict the next value, then press again. Each step here runs until the next output. For individual clocks, open **Code and settings**.
+<details><summary>Check your prediction</summary>
+
+It is **12**. The CPU adds 5, then 4, then 3. Each step here runs to the next output. Choose **Code and settings** for individual clocks.
+
+</details>
+
+For a classroom without internet, [download chip-studio.html](https://github.com/Anatomik5/chip-studio/releases/download/v0.3.0-beta.1/chip-studio.html) and double-click the saved file. No account, installation or model required. The interface supports English and Russian.
 
 ## Pick an experiment
 
-| Start with a gate | Design a datapath |
+| Question | Try it |
 | --- | --- |
-| [![Two switches and an AND gate](docs/images/logic.png)](docs/images/logic.png) | [![Processor datapath](docs/images/core.png)](docs/images/core.png) |
-| Try all four inputs. Then [build an adder](docs/GUIDE.md#chapter-2--build-an-alu) and see why four bits cannot hold 16. | [Disconnect register feedback](docs/GUIDE.md#follow-a-value-through-your-processor) and find out why the same program now returns 12 instead of 14. |
-| **Follow C into hardware** | **Explain a pipeline stall** |
-| [![C source and RV32I execution](docs/images/c-to-hardware.png)](docs/images/c-to-hardware.png) | [![Five stages with a dependency](docs/images/pipeline.png)](docs/images/pipeline.png) |
-| [Run a loop](docs/GUIDE.md#write-and-run-c-offline) with N = 5. Follow the generated instructions to see how 15 reaches OUT. | [Turn forwarding off](docs/GUIDE.md#compare-five-stage-pipelines). Count the extra cycles and check whether the answer changed. |
+| Why does 15 + 4 become 3? | [Build a four-bit CPU](https://anatomik5.github.io/chip-studio/learn/build-a-cpu/) |
+| Where does a C variable go? | [Follow ADD into a register](https://anatomik5.github.io/chip-studio/learn/c-to-assembly/) |
+| Why is the pipeline waiting? | [Compare forwarding on and off](https://anatomik5.github.io/chip-studio/learn/cpu-pipeline/) |
+| Can a bigger cache prevent a miss? | [Change the number of cache lines](https://anatomik5.github.io/chip-studio/learn/cache-memory/) |
 
-## Bring your own design
+[All ten experiments](https://anatomik5.github.io/chip-studio/) · [Course](docs/COURSE.md) · [Example files](examples/README.md) · [FAQ](docs/FAQ.md)
 
-![Verilog editor and the circuit generated from the source](docs/images/code.png)
+## Design and test a processor
 
-Open the [4-bit ALU](examples/simple_alu.v), [accumulator CPU](examples/mini_cpu.v) or [RISC-V examples](examples/riscv). Edit Verilog, inspect the generated schematic, compare two cycles in the waveform viewer and export a VCD trace. The [handbook](docs/GUIDE.md) covers custom instruction sets, ELF import, debugging and FPGA experiments.
+![The Verilog editor and the schematic compiled from it](docs/images/code.png)
 
-**Scope** · This beta implements a [Verilog subset](docs/VERILOG_SUPPORT.md) and a [small integer C compiler](docs/GUIDE.md#write-and-run-c-offline). The 3D view illustrates the design. [Timing and area estimates](docs/ESTIMATES.md) are educational approximations. Desktop integration adds external verification and FPGA tools.
+Edit an ALU, build an instruction set, run a program and compare two clock cycles in the waveform viewer. Export a VCD trace for inspection. The desktop workspace adds external HDL tools and an optional tutor. Choosing a remote provider sends prompts and relevant code to that service.
 
-**Privacy** · The offline exercises run locally. The optional desktop tutor can use Ollama. Choosing an external AI provider sends requests and relevant code to that service.
+**Beta** · The simulator supports a Verilog subset and a small integer C compiler. Chip layout and estimates are illustrative. Read [verification evidence](docs/VERIFICATION.md) and [limitations](docs/LIMITATIONS.md).
 
 ## Develop locally
 
-Use Node.js 22.12+ with npm and Git.
+Use Git, Node.js 22.12+ and npm.
 
 ```sh
 git clone https://github.com/Anatomik5/chip-studio.git
@@ -48,16 +49,8 @@ npm install
 npm run dev
 ```
 
-| Command | Result |
-| --- | --- |
-| `npm run dev:web` | Start the browser UI with Vite |
-| `npm test` | Run the automated tests |
-| `npm run test:app` | Build and exercise the Electron app |
-| `npm run build:standalone` | Create `release/chip-studio.html` with third-party notices |
-| `npm run test:offline` | Test that file in Edge on Windows or Chrome elsewhere |
+Use `npm run dev:web` for the browser UI, `npm run check` for local release checks, and `npm run test:app` for Electron. [Build and deployment](docs/PUBLISHING.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Community and license
+[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/Anatomik5/chip-studio/discussions) · [Report a bug](https://github.com/Anatomik5/chip-studio/issues/new/choose) · [Citation](CITATION.cff)
 
-[Report a bug or suggest a lesson](https://github.com/Anatomik5/chip-studio/issues/new/choose) · [Contribution guide](CONTRIBUTING.md) · [45-minute classroom plan in Russian](docs/PILOT.md)
-
-Chip Studio is [MIT licensed](LICENSE). Dependencies retain their own licenses. See the [desktop redistribution notes](docs/GUIDE.md#check-a-design-with-two-independent-tools) before packaging installers.
+Chip Studio is [MIT licensed](LICENSE). Dependencies retain their own licenses. Review [desktop redistribution notes](docs/GUIDE.md#check-a-design-with-two-independent-tools) before packaging installers.

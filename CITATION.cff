@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Chip Studio in your work, please cite the software and identify the version or commit used."
+title: "Chip Studio"
+type: software
+authors:
+  - name: "Anatomik5"
+repository-code: "https://github.com/Anatomik5/chip-studio"
+url: "https://anatomik5.github.io/chip-studio/"
+license: MIT
