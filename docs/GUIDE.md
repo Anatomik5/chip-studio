@@ -254,8 +254,8 @@ The kit has fixed sockets and automatic connections. Its custom instruction form
 ### Follow three Fibonacci register writes
 
 The bundled [program.s](../examples/riscv/program.s) starts with `a0 = 0` and
-`a1 = 1`. Load that file as a custom program and use the detailed **Cycle**
-button with RAM latency set to 0 ns. Starting from a fresh run, advance 19
+`a1 = 1`. Paste its contents into **Custom program** and use the detailed **Cycle**
+button with **RAM latency** set to **1 cycle**. Starting from a fresh run, advance 19
 cycles: the program has just stored the third Fibonacci number (1) in RAM
 at byte address 8. The next three consecutive instructions update the pair
 of Fibonacci numbers:
