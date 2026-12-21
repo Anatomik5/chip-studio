@@ -46,6 +46,32 @@ describe('assembler', () => {
   it('reads back what it wrote', () => { for (const t of ['add a0, a1, a2', 'lw t0, -4(sp)', 'sh s1, 6(a0)', 'bltu a0, a1, 16', 'srai t1, t2, 31', 'lui a0, 0xfffff']) { const d = disassemble(assemble(t).words[0] | 0); expect(d.text).toBe(t) } })
 })
 describe('RISC-V core', () => {
+  it('matches the handbook trace of the bundled Fibonacci program', () => {
+    const compiled = compile(design)
+    expect(compiled.diagnostics.filter(d => d.severity === 'error')).toEqual([])
+    const sim = new CircuitSimulator(compiled.netlist!)
+    const reg = (index: number) => sim.read(`u_regs.regs[${index}]`)
+    for (let i = 0; i < 19; i++) sim.step()
+    expect(sim.read('u_data.ram[2]')).toBe(1n)
+
+    expect(sim.read('pc')).toBe(0x14n)
+    expect([reg(10), reg(11)]).toEqual([1n, 2n])
+    sim.step()
+    expect(reg(7)).toBe(3n)
+
+    expect(sim.read('pc')).toBe(0x18n)
+    expect(reg(11)).toBe(2n)
+    sim.step()
+    expect(reg(10)).toBe(2n)
+
+    expect(sim.read('pc')).toBe(0x1cn)
+    expect(reg(7)).toBe(3n)
+    sim.step()
+    expect([reg(10), reg(11)]).toEqual([2n, 3n])
+
+    for (let i = 22; i < 80; i++) sim.step()
+    expect(sim.read('out')).toBe(55n)
+  })
   it('agrees with the reference model on random programs', () => {
     let seed = 99
     const rnd = (n: number) => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return (seed >> 8) % n }, pick = <T,>(list: T[]) => list[rnd(list.length)], reg = () => `x${rnd(8)}`
