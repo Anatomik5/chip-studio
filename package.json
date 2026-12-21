@@ -7,6 +7,8 @@
   "version": "0.3.0-beta.1",
   "type": "module",
   "scripts": {
+    "check": "npm test && npm run build && npm run build:standalone && npm run test:offline && npm run build:site",
+    "build:site": "node scripts/site.mjs",
     "dev": "node scripts/electron.mjs --dev",
     "dev:web": "vite",
     "typecheck": "tsc -b",

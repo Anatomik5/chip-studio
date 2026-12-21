@@ -61,7 +61,7 @@ function readProject(files: OpenedFile[]): ProjectFile {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(() => readPreference('chip-studio-lang') === 'en' ? 'en' : 'ru'), [tutorOpen, setTutorOpen] = useState(false), [notice, setNotice] = useState(''), [help, setHelp] = useState(false), [exporting, setExporting] = useState(false), [theme, setTheme] = useTheme(), guide = useGuide()
+  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') ?? readPreference('chip-studio-lang')) === 'en' ? 'en' : 'ru'), [tutorOpen, setTutorOpen] = useState(false), [notice, setNotice] = useState(''), [help, setHelp] = useState(false), [exporting, setExporting] = useState(false), [theme, setTheme] = useTheme(), guide = useGuide()
   const course = useCourseState()
   const [quickCpu,startCpu]=useState(false)
   const studio = useStudio(lang), tutor = useTutor(studio, lang), t = (ru: string, en: string) => lang === 'ru' ? ru : en

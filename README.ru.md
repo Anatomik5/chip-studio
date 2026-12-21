@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/images/mark.svg" width="82" alt=""></p>
 <h1 align="center">Chip Studio</h1>
 <p align="center"><strong>Соберите процессор, запустите программу и проследите путь команды по тактам.</strong></p>
-<p align="center"><a href="https://github.com/Anatomik5/chip-studio/releases/download/v0.3.0-beta.1/chip-studio.html">Скачать офлайн-версию</a> · <a href="README.md">English</a> · <a href="docs/PILOT.md">Занятие на 45 минут</a> · <a href="examples">Примеры</a></p>
+<p align="center"><a href="https://anatomik5.github.io/chip-studio/app/?lang=ru">Запустить в браузере</a> · <a href="https://github.com/Anatomik5/chip-studio/releases/download/v0.3.0-beta.1/chip-studio.html">Скачать офлайн-версию</a> · <a href="README.md">English</a> · <a href="docs/PILOT.md">Занятие на 45 минут</a> · <a href="examples">Примеры</a></p>
 
-![Трёхмерная модель процессора RISC-V](docs/images/chip.png)
+![От первого вентиля до процессора за 18 секунд](docs/images/tour.gif)
 
 Как строка программы превращается в сигнал на выходе процессора? В Chip Studio можно пройти этот путь от первого логического элемента до собственного набора команд. Интерфейс доступен на русском и английском языках.
 
