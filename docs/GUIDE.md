@@ -251,6 +251,26 @@ The kit has fixed sockets and automatic connections. Its custom instruction form
 | 1024 | `sw a0, 1024(zero)` writes OUT. LEDs mirror the low bits. |
 | 1028 | `lw t1, 1028(zero)` reads completed cycles with the timer enabled. |
 
+### Follow three Fibonacci register writes
+
+The bundled [program.s](../examples/riscv/program.s) starts with `a0 = 0` and
+`a1 = 1`. Load that file as a custom program and use the detailed **Cycle**
+button with RAM latency set to 0 ns. Starting from a fresh run, advance 19
+cycles: the program has just stored the third Fibonacci number (1) in RAM
+at byte address 8. The next three consecutive instructions update the pair
+of Fibonacci numbers:
+
+| Cycle | Instruction (byte PC) | Source register values before the step | Destination value after the step |
+| --- | --- | --- | --- |
+| 20 | `add t2, a0, a1` (0x14) | `a0 (x10) = 1`, `a1 (x11) = 2` | `t2 (x7) = 3` |
+| 21 | `mv a0, a1` (0x18) | `a1 (x11) = 2` | `a0 (x10) = 2` |
+| 22 | `mv a1, t2` (0x1c) | `t2 (x7) = 3` | `a1 (x11) = 3` |
+
+The `mv` pseudo-instructions assemble to `addi` with an immediate of zero:
+they copy a register rather than adding the two Fibonacci numbers again.
+After the third step, `a0` and `a1` hold the next pair, 2 and 3. Keep
+running: the program completes by writing 55 to OUT.
+
 ### Experiment with memory latency
 
 Select **Measure a RAM read**, set 100 MHz and 60 ns, then press **Run**. Each cycle spans 10 ns. The program reads the hardware timer before and after a load, then subtracts the timer read overhead. OUT should be 6. The whole program takes 11 cycles for six instructions, including five stall cycles. Try 10 MHz and run again. OUT should drop to 1.
