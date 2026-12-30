@@ -474,30 +474,47 @@ export function elaborate(modules: ModuleAst[], top: ModuleAst, report: Reporter
   const executeCase = (statement: Extract<Stmt, { kind: 'case' }>, ctx: Context, process: Process) => {
     const subject = statement.subject, width = widthOf(subject, ctx), constantLabels = !isConst(subject, ctx) && statement.arms.every(arm => arm.labels.every(l => isConst(l, ctx)))
     const runFallback = () => { if (statement.fallback) execute(statement.fallback, ctx, process) }
+    const full = maskFor(width)
+    const readPattern = (label: Expr) => {
+      const unknown = label.kind === 'num' ? label.num.unknown : 0n
+      if (unknown && !statement.casez) { complain('warning', 'unknown-value', label.span, { ru: 'Метка с x/z/? в обычном case никогда не сработает.', en: 'A label with x/z/? never matches in a plain case.' }, { ru: 'Используйте casez.', en: 'Use casez instead.' }); return }
+      // Keep the wildcard mask without emitting the ordinary x/z-as-zero warning.
+      const c = label.kind === 'num' && unknown ? { ...label.num, width: widthOf(label, ctx) } : constant(label, ctx)!
+      const value = c.signed && toSigned(c.value, c.width) < 0n ? toSigned(c.value, c.width) & full : c.value
+      if (value > full) { complain('warning', 'unreachable-case', label.span, { ru: `Значение ${c.value} не помещается в ${width} бит — этот вариант никогда не сработает.`, en: `${c.value} does not fit in ${width} bits; this arm never matches.` }); return }
+      return { value, mask: full & ~unknown }
+    }
+    const matchesPattern = (selector: Ref, label: { value: bigint; mask: bigint }, span: SourceSpan) => {
+      const masked = label.mask === full ? selector : builder.binary('AND', selector, builder.constant(label.mask, width, span), width, span)
+      return builder.binary('EQ', masked, builder.constant(label.value, width, span), 1, span)
+    }
     if (!constantLabels) { // case (1'b1) and friends: a priority chain of comparisons
+      const compare = (label: Expr) => {
+        if (!statement.casez || label.kind !== 'num' || !label.num.unknown) return leaf({ kind: 'binary', op: '==', left: subject, right: label, span: label.span }, ctx)
+        const pattern = readPattern(label)
+        return pattern ? matchesPattern(self(subject, ctx), pattern, label.span) : builder.constant(0n, 1, label.span)
+      }
       const chain = (i: number) => {
         if (i === statement.arms.length) { runFallback(); return }
-        const arm = statement.arms[i], cond = arm.labels.map(l => leaf({ kind: 'binary', op: '==', left: subject, right: l, span: l.span }, ctx)).reduce((a, b) => builder.binary('OR', a, b, 1, arm.span))
+        const arm = statement.arms[i], cond = arm.labels.map(compare).reduce((a, b) => builder.binary('OR', a, b, 1, arm.span))
         conditional(ctx, process, cond, arm.span, () => execute(arm.body, ctx, process), () => chain(i + 1))
       }
       chain(0)
       return
     }
-    const selector = self(subject, ctx), full = maskFor(width), seen = new Set<bigint>()
+    const selector = self(subject, ctx), seen = new Set<bigint>()
     const arms = statement.arms.map(arm => ({
       arm, labels: arm.labels.flatMap(label => {
-        const c = constant(label, ctx)!, unknown = label.kind === 'num' ? label.num.unknown : 0n
-        if (unknown && !statement.casez) { complain('warning', 'unknown-value', label.span, { ru: 'Метка с x/z/? в обычном case никогда не сработает.', en: 'A label with x/z/? never matches in a plain case.' }, { ru: 'Используйте casez.', en: 'Use casez instead.' }); return [] }
-        const value = c.signed && toSigned(c.value, c.width) < 0n ? toSigned(c.value, c.width) & full : c.value
-        if (value > full) { complain('warning', 'unreachable-case', label.span, { ru: `Значение ${c.value} не помещается в ${width} бит — этот вариант никогда не сработает.`, en: `${c.value} does not fit in ${width} bits; this arm never matches.` }); return [] }
-        if (!unknown && seen.has(value)) { complain('warning', 'unreachable-case', label.span, { ru: 'Такое значение уже есть выше — этот вариант никогда не сработает.', en: 'This value already appears above; this arm never matches.' }); return [] }
-        if (!unknown) seen.add(value)
-        return [{ value, mask: full & ~unknown }]
+        const pattern = readPattern(label)
+        if (!pattern) return []
+        if (pattern.mask === full && seen.has(pattern.value)) { complain('warning', 'unreachable-case', label.span, { ru: 'Такое значение уже есть выше — этот вариант никогда не сработает.', en: 'This value already appears above; this arm never matches.' }); return [] }
+        if (pattern.mask === full) seen.add(pattern.value)
+        return [pattern]
       }),
     })).filter(entry => entry.labels.length)
     if (!arms.length) { runFallback(); return }
     const complete = width <= 16 && seen.size === 2 ** width
-    const matches = arms.map(({ labels, arm }) => labels.map(l => builder.binary('EQ', l.mask === full ? selector : builder.binary('AND', selector, builder.constant(l.mask, width, arm.span), width, arm.span), builder.constant(l.value, width, arm.span), 1, arm.span)).reduce((a, b) => builder.binary('OR', a, b, 1, arm.span)))
+    const matches = arms.map(({ labels, arm }) => labels.map(l => matchesPattern(selector, l, arm.span)).reduce((a, b) => builder.binary('OR', a, b, 1, arm.span)))
     const exact = arms.every(a => a.labels.every(l => l.mask === full))
     let earlier: Ref | undefined
     const envs = arms.map(({ arm }, i) => {
