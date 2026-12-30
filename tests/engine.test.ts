@@ -78,6 +78,47 @@ describe('sequential logic', () => {
     sim.setInput('x', 6n)
     expect([sim.read('y'), sim.read('k'), sim.read('u0.o')]).toEqual([10n, 2n, 9n])
   })
+  it('matches casez wildcards for constant and live selectors without a clock edge', () => {
+    const source = `module simple_alu(input a, output reg fixed_y, output reg live_y);
+      always @* begin
+        casez (2'b11)
+          2'b1?: fixed_y = ~a;
+          default: fixed_y = a;
+        endcase
+        casez ({1'b1, ~a})
+          2'b1?: live_y = ~a;
+          default: live_y = a;
+        endcase
+      end
+    endmodule`
+    const sim = simulate(source)
+    expect([sim.read('fixed_y'), sim.read('live_y')]).toEqual([1n, 1n])
+    sim.setInput('a', 1n)
+    expect([sim.read('fixed_y'), sim.read('live_y')]).toEqual([0n, 0n])
+    expect(codes(source)).not.toContain('unknown-value')
+  })
+  it('keeps casez priority when a wildcard follows a variable label', () => {
+    const sim = simulate(`module t(input [1:0] a, output reg [1:0] y);
+      always @* casez (2'b11)
+        a: y = 1;
+        2'b0?, 2'b?1: y = 2;
+        2'b11: y = 3;
+        default: y = 0;
+      endcase endmodule`)
+    expect(sim.read('y')).toBe(2n)
+    sim.setInput('a', 3n)
+    expect(sim.read('y')).toBe(1n)
+  })
+  it('falls through to default when a fixed bit of a casez pattern differs', () => {
+    const sim = simulate(`module t(input a, output reg y);
+      always @* casez (2'b01)
+        2'b1?: y = ~a;
+        default: y = a;
+      endcase endmodule`)
+    expect(sim.read('y')).toBe(0n)
+    sim.setInput('a', 1n)
+    expect(sim.read('y')).toBe(1n)
+  })
   it('does not mistake a ripple carry bus for a loop', () => {
     const sim = simulate(`module fa(input a, input b, input c, output s, output co); assign s = a ^ b ^ c; assign co = (a & b) | (c & (a ^ b)); endmodule
       module t(input [1:0] a, input [1:0] b, output [1:0] s, output co); wire [2:0] c; assign c[0] = 1'b0; fa f0(a[0], b[0], c[0], s[0], c[1]); fa f1(a[1], b[1], c[1], s[1], c[2]); assign co = c[2]; endmodule`)
